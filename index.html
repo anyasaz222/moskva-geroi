@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Юные защитники Москвы — 1941–1942</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#252923;--muted:#686b61;--paper:#eee9dc;--paper2:#f8f5ed;--red:#7c3029;--red2:#a34c3e;--olive:#59604c;--line:#d2cabb;--gold:#b89a62}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+.topline{height:7px;background:linear-gradient(90deg,var(--red) 0 33%,var(--olive) 33% 66%,var(--gold) 66%)}
+header{position:sticky;top:0;z-index:20;background:rgba(238,233,220,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'PT Serif',serif;font-weight:700;letter-spacing:.02em}
+.brand-mark{width:38px;height:38px;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:'PT Serif';font-size:20px}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap}
+.navlinks button,.menu-toggle{border:0;background:transparent;color:var(--ink);padding:9px 12px;border-radius:3px;font:600 12px Manrope;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.navlinks button:hover,.navlinks button.active{background:var(--red);color:#fff}
+.menu-toggle{display:none;border:1px solid var(--line)}
+main{max-width:1200px;margin:auto;padding:0 24px}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:var(--red);font-weight:800}
+h1,h2,h3{font-family:'PT Serif',Georgia,serif;font-weight:600}
+.hero{min-height:590px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:42px;padding:58px 0 54px}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;margin:18px 0 24px;max-width:680px}
+.hero h1 span{color:var(--red)}
+.lead{font-family:'PT Serif',serif;font-size:20px;line-height:1.65;color:#45483f;max-width:620px}
+.hero-image{position:relative;min-height:440px;background:#c9c3b5;overflow:hidden}
+.hero-image img{width:100%;height:440px;object-fit:cover;filter:grayscale(1) sepia(.15);display:block}
+.hero-image:after{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,.65);pointer-events:none}
+.photo-note{font-size:10px;color:#6e6d63;margin-top:8px;line-height:1.5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:13px 19px;border:1px solid var(--red);background:var(--red);color:#fff;font:700 11px Manrope;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.btn.secondary{background:transparent;color:var(--red)}#quiz-next{color:#000}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #3d28151c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:8px 0 56px}
+.stat{padding:22px 18px;border-right:1px solid var(--line)}.stat:last-child{border:0}
+.stat strong{display:block;font:600 28px 'PT Serif';color:var(--red)}.stat span{font-size:11px;line-height:1.5;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:58px 0 22px}
+.section-head h2{font-size:38px;margin:8px 0 0}.section-head p{max-width:420px;color:var(--muted);font-size:13px;line-height:1.7}
+.timeline{border-left:1px solid var(--gold);margin:34px 0 60px 12px;padding-left:28px}
+.event{position:relative;margin:0 0 26px}.event:before{content:"";position:absolute;left:-34px;top:6px;width:10px;height:10px;background:var(--red);border:3px solid var(--paper);outline:1px solid var(--red);border-radius:50%}
+.event time{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:800}.event p{margin:5px 0 0;max-width:760px;line-height:1.7;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0 70px}
+.person-card{background:var(--paper2);border:1px solid var(--line);cursor:pointer;transition:.25s;overflow:hidden}
+.person-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #30271b1a}
+.person-card img{width:100%;height:245px;object-fit:cover;filter:grayscale(1) sepia(.15);display:block}
+.person-card .card-body{padding:19px}.person-card .card-body small{color:var(--red);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.person-card h3{font-size:24px;margin:7px 0}.person-card p{font-size:12px;line-height:1.65;color:var(--muted);min-height:40px}
+.read{font-size:10px;font-weight:800;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+.page-title{padding:48px 0 25px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.page-title h1{font-size:clamp(36px,5vw,58px);margin:10px 0 8px}
+.profile{display:grid;grid-template-columns:.78fr 1.22fr;gap:42px;padding:20px 0 60px}
+.profile-photo img{width:100%;max-height:520px;object-fit:cover;filter:grayscale(1) sepia(.13);border:10px solid var(--paper2);outline:1px solid var(--line)}
+.profile-text h2{font-size:32px;margin:0 0 14px}
+.profile-text p{font-size:14px;line-height:1.85;color:#45483f}
+.factline{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.fact{border:1px solid var(--line);padding:9px 12px;background:#f6f2e9;font-size:11px;color:var(--muted)}
+.fact b{color:var(--red);display:block;font-size:13px;margin-bottom:2px}
+.quote{margin:24px 0;padding:18px 22px;border-left:3px solid var(--gold);background:#e7e0d1;font:italic 17px 'PT Serif';line-height:1.55}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 30px}
+.evidence figure{margin:0;background:var(--paper2);border:1px solid var(--line);padding:10px}
+.evidence img{width:100%;height:220px;object-fit:cover;filter:grayscale(1);display:block}
+.evidence figcaption{font-size:10px;color:var(--muted);line-height:1.5;padding:9px 3px 2px}
+.backrow{display:flex;justify-content:space-between;gap:12px;margin:25px 0 60px}
+footer{background:#282c27;color:#e8e2d5;margin-top:50px}
+.footer-inner{max-width:1200px;margin:auto;padding:30px 24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{font-size:11px;line-height:1.7;color:#c5c0b5;max-width:600px}
+.quiz{background:#e4ddce;padding:28px;margin:45px 0 65px}
+.quiz h2{font-size:30px;margin:0 0 8px}.quiz p{font-size:13px;color:var(--muted)}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1px solid var(--line);background:#f8f5ed;cursor:pointer;font:500 12px Manrope}
+.quiz button:hover{border-color:var(--red)}#quiz-result{font-weight:800;color:var(--red);margin-top:12px}
+@media(max-width:800px){.nav{padding:12px 16px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:var(--paper);padding:10px 16px;border-bottom:1px solid var(--line)}.navlinks.open{display:grid;grid-template-columns:1fr 1fr}.navlinks button{text-align:left}.hero{grid-template-columns:1fr;padding-top:35px;gap:24px}.hero-image,.hero-image img{min-height:260px;height:300px}.cards{grid-template-columns:1fr 1fr}.profile{grid-template-columns:1fr;gap:24px}.profile-photo img{max-height:420px;object-position:top}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border:0}.section-head{display:block}.evidence{grid-template-columns:1fr}}
+@media(max-width:520px){main{padding:0 17px}.cards{grid-template-columns:1fr}.person-card img{height:260px}.hero h1{font-size:44px}.lead{font-size:17px}.page-title{padding-top:32px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="nav">
+  <div class="brand"><div class="brand-mark">П</div><div>ПАМЯТЬ<br><span style="font:500 9px Manrope;letter-spacing:.18em;color:var(--muted)">1941—1942</span></div></div>
+  <button class="menu-toggle" onclick="document.querySelector('.navlinks').classList.toggle('open')">МЕНЮ ☰</button>
+  <nav class="navlinks" id="navlinks">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="battle">Битва за Москву</button>
+    <button data-page="heroes">Юные герои</button>
+    <button data-page="quiz">Мини-викторина</button>
+  </nav>
+</div></header>
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div>
+   <div class="kicker">Историко-исследовательский проект · 1941–1942</div>
+   <h1>Юные защитники <span>Москвы</span></h1>
+   <p class="lead">Истории подростков, чьё взросление пришлось на самые тяжёлые месяцы Великой Отечественной войны. Их вклад в сопротивление врагу стал частью общей истории битвы за столицу.</p>
+   <div class="actions"><button class="btn" onclick="showPage('battle')">Изучить события</button></div>
+  </div>
+  <div><div class="hero-image"><img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Moscow-civil-defense-barricade-construction-1941-001.jpg" alt="Жители Москвы строят оборонительные заграждения, декабрь 1941 года"></div><div class="photo-note">Москва, декабрь 1941 года. Жители столицы участвуют в создании оборонительных заграждений.</div></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>30.09.1941</strong><span>Начало немецкой операции «Тайфун» на московском направлении</span></div>
+  <div class="stat"><strong>5–6.12.1941</strong><span>Начало контрнаступления советских войск под Москвой</span></div>
+  <div class="stat"><strong>1941–1942</strong><span>Период битвы за Москву и освобождения Подмосковья</span></div>
+ </div>
+</section>
+
+<section class="page" id="battle">
+ <div class="page-title"><div class="kicker">Историческая справка · 01</div><h1>Битва за Москву</h1><p class="lead">Оборона столицы и переход Красной армии в контрнаступление зимой 1941–1942 годов.</p></div>
+ <div class="evidence">
+  <figure><img src="https://www.worldhistory.org/img/c/p/1600x900/20308.png" alt="Баррикады на улицах Москвы, 1941"><figcaption>Оборонительные заграждения на улицах Москвы осенью 1941 года.</figcaption></figure>
+  <figure><img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Moscow-civil-defense-barricade-construction-1941-001.jpg" alt="Жители строят оборонительные заграждения"><figcaption>Жители Москвы участвуют в строительстве оборонительных сооружений, декабрь 1941 года.</figcaption></figure>
+ </div>
+ <div class="profile-text">
+  <h2>Почему Москва оказалась под угрозой?</h2>
+  <p>Осенью 1941 года немецкие войска начали наступление на Москву, рассчитывая захватить столицу СССР. Операция получила название «Тайфун». После тяжёлых боёв и окружений советские войска организовали оборону на подступах к городу. Враг приблизился к Москве, но не смог захватить её.</p>
+  <p>Битва за Москву включала оборонительный этап и последующее контрнаступление Красной армии. Важнейшими направлениями стали Можайское, Волоколамское, Клинско-Солнечногорское, Наро-Фоминское и Тульское. 5–6 декабря 1941 года советские войска перешли в контрнаступление, отбросив противника от столицы.</p>
+  <h2>Как в событиях участвовали подростки?</h2>
+  <p>Подростки помогали взрослым в тылу и на оккупированных территориях: работали связными, передавали сведения, распространяли листовки, помогали партизанским отрядам и поддерживали жителей. Важно помнить, что многие из них действовали в условиях смертельной опасности, а их вклад был частью общего сопротивления.</p>
+  <p>Истории, представленные на сайте, относятся к разным участкам московского направления. Некоторые герои действовали непосредственно в Подмосковье, другие — на Тульском направлении, где оборона города стала важной частью битвы за Москву.</p>
+ </div>
+ <div class="section-head"><div><div class="kicker">Хронология</div><h2>Ключевые даты</h2></div></div>
+ <div class="timeline">
+  <div class="event"><time>30 СЕНТЯБРЯ 1941</time><p>Начало немецкой операции «Тайфун» на московском направлении.</p></div>
+  <div class="event"><time>ОКТЯБРЬ 1941</time><p>Ожесточённые бои на подступах к Москве. Часть районов Московской и Тульской областей оказалась под оккупацией.</p></div>
+  <div class="event"><time>ОКТЯБРЬ — НОЯБРЬ 1941</time><p>Оборона Тулы, Можайска, Волоколамска и других направлений. В оккупированных районах действовали партизанские группы и подпольщики.</p></div>
+  <div class="event"><time>5–6 ДЕКАБРЯ 1941</time><p>Начало контрнаступления советских войск под Москвой.</p></div>
+  <div class="event"><time>ЯНВАРЬ — АПРЕЛЬ 1942</time><p>Продолжение наступательных операций на западном направлении. Угроза Москве была значительно отодвинута.</p></div>
+ </div>
+ <div class="actions"><button class="btn" onclick="showPage('heroes')">Перейти к историям юных героев</button></div>
+</section>
+
+<section class="page" id="heroes">
+ <div class="page-title"><div class="kicker">Биографическая галерея · 02</div><h1>Юные герои</h1><p class="lead">Шесть судеб — шесть свидетельств мужества и участия молодёжи в борьбе за освобождение родной земли.</p></div>
+ <div class="cards" id="allcards"></div>
+</section>
+
+<div id="profiles"></div>
+
+<section class="page" id="quiz">
+ <div class="page-title"><div class="kicker">Интерактивное задание · 03</div><h1>Мини-викторина</h1><p class="lead">Проверь, насколько хорошо ты запомнил события битвы за Москву и истории её юных участников.</p></div>
+ <div class="quiz">
+  <div class="kicker" id="quiz-progress">Вопрос 1 из 5</div>
+  <h2 id="quiz-question">Какое событие стало началом перехода советских войск в контрнаступление под Москвой?</h2>
+  <div id="quiz-options">
+   <button onclick="selectQuizAnswer(0)">Начало операции «Тайфун»</button>
+   <button onclick="selectQuizAnswer(1)">5–6 декабря 1941 года</button>
+   <button onclick="selectQuizAnswer(2)">Окончание Великой Отечественной войны</button>
+  </div>
+  <div id="quiz-result" aria-live="polite"></div>
+  <div class="actions" style="margin-top:18px">
+   <button class="btn" id="quiz-next" onclick="nextQuizQuestion()" style="display:none">Следующий вопрос →</button>
+   <button class="btn secondary" id="quiz-restart" onclick="restartQuiz()" style="display:none">Пройти ещё раз</button>
+  </div>
+ </div>
+ <div class="actions"><button class="btn secondary" onclick="showPage('battle')">← К битве за Москву</button><button class="btn" onclick="showPage('heroes')">К историям героев</button></div>
+</section>
+</main>
+<footer><div class="footer-inner"><div><div class="brand" style="color:#eee8dc"><div class="brand-mark" style="border-color:#b89a62;color:#b89a62">П</div><div>ПАМЯТЬ · 1941—1942</div></div><p>Историко-исследовательский сайт о юных участниках сопротивления на московском направлении.</p></div></div></footer>
+
+<script>
+const people = [
+ {id:'zoya',name:'Зоя Космодемьянская',dates:'13 сентября 1923 — 29 ноября 1941',age:'18 лет',place:'Петрищево, Московская область',role:'Разведчица специального подразделения Западного фронта',image:'https://commons.wikimedia.org/wiki/Special:FilePath/Зоя_Космодемьянская.jpg?width=900',portrait:true,summary:'Москвичка, добровольно вступившая в специальное подразделение Западного фронта осенью 1941 года.',body:`<p>Зоя Космодемьянская родилась в Тамбовской области, а с 1930 года жила в Москве. В 1941 году она окончила девятый класс и добровольно вступила в специальное подразделение, действовавшее на западном направлении обороны столицы.</p><p>В ноябре 1941 года Зоя выполняла задание в районе деревни Петрищево. Она была схвачена немецкими оккупантами, но не сообщила им сведения о своих товарищах. 29 ноября 1941 года Зоя погибла. Её стойкость стала одним из символов сопротивления в битве за Москву.</p><p>16 февраля 1942 года Зое Космодемьянской посмертно присвоили звание Героя Советского Союза. Она стала первой женщиной, удостоенной этого звания в годы Великой Отечественной войны.</p>`,quote:'История Зои стала символом стойкости и верности товарищам в условиях оккупации.'},
+ {id:'chekalin',name:'Александр Чекалин',dates:'25 марта 1925 — 6 ноября 1941',age:'16 лет',place:'Тульская область, Лихвинский район',role:'Партизан-разведчик отряда «Передовой»',image:'https://cdn.ruwiki.ru/commonswiki/files/thumb/6/67/Chekalin_Sasha.png/800px-Chekalin_Sasha.png',portrait:true,summary:'Юный партизан-разведчик, действовавший на Тульском направлении битвы за Москву.',body:`<p>Александр Павлович Чекалин родился в селе Песковатском Тульской области. До войны он окончил восемь классов, увлекался фотографией и музыкой. Когда осенью 1941 года часть Тульской области оказалась под оккупацией, шестнадцатилетний Саша присоединился к местному партизанскому отряду «Передовой».</p><p>В отряде он выполнял разведывательные поручения и участвовал в сопротивлении оккупантам. Его деятельность помогала партизанам получать сведения о положении противника и поддерживать борьбу на Тульском направлении, имевшем важное значение для обороны Москвы.</p><p>В ноябре 1941 года Чекалин был схвачен и погиб. 4 февраля 1942 года ему посмертно присвоили звание Героя Советского Союза. Город Лихвин позднее был переименован в Чекалин в память о юном партизане.</p>`,quote:'Имя Александра Чекалина стало частью исторической памяти Тульской земли.'},
+ {id:'shumov',name:'Анатолий Шумов',dates:'22 декабря 1924 — 30 ноября 1941',age:'16 лет',place:'Осташёво, Волоколамский район',role:'Разведчик партизанского отряда',image:'https://www.deti-geroi.ru/moskva-volokolamsk/img/shumov-anatolij.jpg',portrait:true,summary:'Участник партизанского отряда в Волоколамском районе Московской области.',body:`<p>Анатолий Петрович Шумов жил в селе Осташёво Волоколамского района. В мае 1941 года он окончил восемь классов. После оккупации Осташёва осенью 1941 года Толя вместе с матерью ушёл в партизанский отряд.</p><p>Подросток выполнял обязанности разведчика: собирал сведения о расположении и передвижении немецких подразделений в окрестностях. Его работа помогала партизанам ориентироваться в обстановке и поддерживать сопротивление на подступах к Москве.</p><p>30 ноября 1941 года во время задания в Осташёве Шумов был схвачен. Он не выдал товарищей и погиб. Посмертно награждён орденом Ленина. Его имя увековечено на памятнике комсомольцам Осташёва.</p>`,quote:'Подвиг Шумова показывает, какую роль играли разведчики и связные в партизанском сопротивлении.'},
+ {id:'kolyadov',name:'Владимир Колядов',dates:'1926 — декабрь 1941',age:'15 лет',place:'Осташёво, Волоколамский район',role:'Юный партизан',image:'https://media.multiadminka.ru/get_resized/rSi2Yjn55ymDKMWA6YktegtR4PQ%3D/1920x0/filters%3Ars%28fit%29%3Aformat%28webp%29/YXJ0aWNsZXMvaW1hZ2UvMjAyNS80L2Vuby1nbjAyLmpwZw.webp?w=1920',portrait:true,summary:'Подросток из Осташёва, участвовавший в партизанской борьбе в период контрнаступления.',body:`<p>Владимир Колядов был одним из подростков Осташёва, присоединившихся к партизанскому отряду в 1941 году. Вместе с другими ребятами он участвовал в сборе сведений о противнике и помогал взрослым участникам сопротивления.</p><p>В декабре 1941 года, во время продвижения советских частей, Колядов участвовал в опасном задании, связанном с выявлением расположения немецких огневых точек. Он погиб в возрасте пятнадцати лет.</p><p>История Володи Колядова напоминает о том, что подростки Подмосковья не только помогали в тылу, но и оказывались непосредственно в зоне боевых действий. Его имя, как и имя Анатолия Шумова, увековечено в Осташёве.</p>`,quote:'Память о Колядове сохраняется вместе с историей юных партизан Осташёва.'},
+ {id:'matveeva',name:'Лидия Матвеева',dates:'1925 — 1941',age:'16 лет',place:'Деревня Иваново, Рузский район',role:'Юная помощница советских танкистов',image:'https://media.multiadminka.ru/get_resized/rlEpZFxkAddDBQ2Sqi_7gnfksK0%3D/1920x0/filters%3Ars%28fit%29%3Aformat%28webp%29/YXJ0aWNsZXMvaW1hZ2UvMjAyNS80L2Vuby1nbjA0LmpwZw.webp?w=1920',portrait:true,summary:'Шестнадцатилетняя девушка, предупредившая советских бойцов об опасности в окрестностях деревни Иваново.',body:`<p>Лидия Матвеева летом 1941 года находилась у бабушки в деревне Иваново Рузского района. После начала войны вернуться домой стало невозможно. Осенью деревня оказалась под немецкой оккупацией.</p><p>В конце ноября 1941 года, когда к деревне приблизились советские танки, Лида предупредила бойцов о присутствии немецких сил поблизости. Благодаря предупреждению советские военнослужащие смогли избежать опасности.</p><p>После этого поступка Матвееву задержали оккупанты. Она погибла в 1941 году. Её история — пример гражданского мужества подростков, которые помогали советским военным даже без формального участия в армии.</p>`,quote:'Поступок Лидии Матвеевой показывает значение своевременной помощи и предупреждения в условиях фронта.'},
+ {id:'balakirev',name:'Михаил Балакирев',dates:'1928 — декабрь 1941',age:'13 лет',place:'Клин, Московская область',role:'Юный участник подпольной группы',image:'https://media.multiadminka.ru/get_resized/38VVtp7zTQ-GYhA7vGmw3zrAduY%3D/1920x0/filters%3Ars%28fit%29%3Aformat%28webp%29/YXJ0aWNsZXMvaW1hZ2UvMjAyNS80L2Vuby1nbjA1LmpwZw.webp?w=1920',portrait:true,summary:'Подросток из Клина, участвовавший в сопротивлении во время немецкой оккупации города.',body:`<p>Михаил Балакирев жил в Клину. После оккупации города в ноябре 1941 года тринадцатилетний Миша вместе с товарищами включился в сопротивление. Подростки использовали то, что оккупанты часто не воспринимали детей как возможных участников подпольной деятельности.</p><p>Группа помогала партизанам и мешала оккупантам. В декабре 1941 года Балакирев был задержан. Он не выдал своих товарищей и погиб накануне освобождения города советскими войсками.</p><p>История Миши Балакирева связана с освобождением Клина в ходе контрнаступления под Москвой. Она показывает, что сопротивление оккупации принимало разные формы и объединяло людей разного возраста.</p>`,quote:'Память о Мише Балакиреве — часть истории сопротивления жителей оккупированного Клина.'}
+];
+const card = p => `<article class="person-card" onclick="showPage('${p.id}')"><img src="${p.image}" alt="Портрет: ${p.name}" onerror="this.alt='Портрет временно недоступен';this.style.background='#d2cabb';this.style.minHeight='220px'"><div class="card-body"><small>${p.place}</small><h3>${p.name}</h3><p>${p.summary}</p><span class="read">Открыть биографию →</span></div></article>`;
+document.getElementById('allcards').innerHTML = people.map(card).join('');
+const profiles = document.getElementById('profiles');
+profiles.innerHTML = people.map((p,i)=>`<section class="page" id="${p.id}">
+ <div class="page-title"><div class="kicker">Юный участник битвы за Москву · Досье ${String(i+1).padStart(2,'0')}</div><h1>${p.name}</h1><p class="lead">${p.role}</p></div>
+ <div class="profile">
+  <div class="profile-photo"><img src="${p.image}" alt="Портрет ${p.name}" onerror="this.alt='Портрет временно недоступен';this.style.background='#d2cabb';this.style.minHeight='220px'"><div class="photo-note">Портрет героя.</div></div>
+  <div class="profile-text"><h2>Краткая биография</h2><div class="factline"><div class="fact"><b>${p.age}</b>Возраст</div><div class="fact"><b>${p.dates}</b>Годы жизни</div><div class="fact"><b>${p.place}</b>Место событий</div></div>${p.body}<div class="quote">${p.quote}</div></div>
+ </div>
+ <div class="backrow"><button class="btn secondary" onclick="showPage('heroes')">← Ко всем героям</button><button class="btn" onclick="showPage('${i===people.length-1?'quiz':people[i+1].id}')">${i===people.length-1?'Мини-викторина':'Следующая история →'}</button></div>
+ </section>`).join('');
+function showPage(id){
+ document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+ const target=document.getElementById(id); if(target) target.classList.add('active');
+ document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.page===id || (id==='home'&&b.dataset.page==='home') || (id==='battle'&&b.dataset.page==='battle')));
+ document.querySelector('.navlinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.navlinks button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const quizQuestions = [
+ {q:'Какое событие стало началом перехода советских войск в контрнаступление под Москвой?',a:['Начало операции «Тайфун»','5–6 декабря 1941 года','Окончание Великой Отечественной войны'],correct:1,explain:'Верно! Контрнаступление советских войск началось 5–6 декабря 1941 года.'},
+ {q:'Как называлась немецкая операция по захвату Москвы осенью 1941 года?',a:['«Барбаросса»','«Тайфун»','«Цитадель»'],correct:1,explain:'Верно! Операция по захвату Москвы получила название «Тайфун».'},
+ {q:'В какой деревне Московской области Зоя Космодемьянская выполняла задание в ноябре 1941 года?',a:['Петрищево','Бородино','Крюково'],correct:0,explain:'Верно! Зоя Космодемьянская выполняла задание в деревне Петрищево.'},
+ {q:'На каком направлении действовал юный партизан Александр Чекалин?',a:['Ленинградском','Тульском','Сталинградском'],correct:1,explain:'Верно! Александр Чекалин участвовал в партизанской борьбе на Тульском направлении.'},
+ {q:'Какую роль выполнял Анатолий Шумов в партизанском отряде?',a:['Разведчика','Военного врача','Лётчика'],correct:0,explain:'Верно! Анатолий Шумов выполнял разведывательные поручения в Волоколамском районе.'}
+];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+function renderQuizQuestion(){
+ const q=quizQuestions[quizIndex];
+ document.getElementById('quiz-progress').textContent=`Вопрос ${quizIndex+1} из ${quizQuestions.length}`;
+ document.getElementById('quiz-question').textContent=q.q;
+ document.getElementById('quiz-options').innerHTML=q.a.map((answer,i)=>`<button onclick="selectQuizAnswer(${i})">${answer}</button>`).join('');
+ document.getElementById('quiz-result').textContent='';
+ document.getElementById('quiz-next').style.display='none';
+ document.getElementById('quiz-restart').style.display='none';
+ quizAnswered=false;
+}
+function selectQuizAnswer(index){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=quizQuestions[quizIndex];
+ const buttons=document.querySelectorAll('#quiz-options button');
+ buttons.forEach((button,i)=>{
+   button.disabled=true;
+   if(i===q.correct){button.style.borderColor='#59604c';button.style.background='#e3e8dc';}
+   else if(i===index){button.style.borderColor='#a34c3e';button.style.background='#f0dfd9';}
+ });
+ const correct=index===q.correct;
+ if(correct)quizScore++;
+ document.getElementById('quiz-result').textContent=(correct?'Правильно! ':'Не совсем. ')+q.explain;
+ if(quizIndex<quizQuestions.length-1){
+   document.getElementById('quiz-next').style.display='inline-block';
+ }else{
+   document.getElementById('quiz-result').textContent+=` Итог: ${quizScore} из ${quizQuestions.length} правильных ответов.`;
+   document.getElementById('quiz-restart').style.display='inline-block';
+ }
+}
+function nextQuizQuestion(){if(quizIndex<quizQuestions.length-1){quizIndex++;renderQuizQuestion();}}
+function restartQuiz(){quizIndex=0;quizScore=0;renderQuizQuestion();}
+
+</script>
+</body></html>
